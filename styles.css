@@ -1,0 +1,1232 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background-color: #fafafa;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* ===== EFECTO CREMALLERA ===== */
+.zipper-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 9999;
+  cursor: pointer;
+  transition: opacity 0.5s ease;
+}
+
+.zipper-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Contenido de bienvenida detrás de la cremallera */
+.zipper-welcome {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  z-index: 1;
+}
+
+.zipper-welcome h1 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+}
+
+.zipper-welcome p {
+  font-size: 1.8rem;
+  opacity: 0.9;
+}
+
+/* Las dos "telas" que se abren */
+.zipper-flap {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 2;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.03),
+      rgba(255,255,255,0.03) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+}
+
+.zipper-flap-left {
+  left: 0;
+  transform-origin: left center;
+  box-shadow: 5px 0 20px rgba(0,0,0,0.5);
+}
+
+.zipper-flap-right {
+  right: 0;
+  transform-origin: right center;
+  box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+}
+
+/* Estado abierto */
+.zipper-overlay.opened .zipper-flap-left {
+  transform: translateX(-100%);
+}
+
+.zipper-overlay.opened .zipper-flap-right {
+  transform: translateX(100%);
+}
+
+/* Cremallera visual - Máquina de bordar grande sin círculo */
+.zipper-pull {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  height: auto;
+  z-index: 3;
+  cursor: grab;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 15px 40px rgba(0,0,0,0.7));
+  padding: 20px;
+  overflow: visible;
+}
+
+.zipper-pull:active {
+  cursor: grabbing;
+}
+
+.maquina-imagen {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  animation: sewing-machine 0.8s ease-in-out infinite;
+  background: none;
+  display: block;
+}
+
+/* Animación de máquina bordando */
+@keyframes sewing-machine {
+  0%, 100% { 
+    transform: translateY(0) rotate(0deg);
+  }
+  25% { 
+    transform: translateY(-3px) rotate(-1deg);
+  }
+  75% { 
+    transform: translateY(3px) rotate(1deg);
+  }
+}
+
+/* Aguja animada */
+.aguja-animada {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 25px;
+  background: linear-gradient(180deg, #888, #333);
+  animation: needle-movement 0.4s ease-in-out infinite;
+  border-radius: 1px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+@keyframes needle-movement {
+  0%, 100% { 
+    height: 25px;
+    opacity: 1;
+  }
+  50% { 
+    height: 15px;
+    opacity: 0.7;
+  }
+}
+
+.zipper-overlay.opened .zipper-pull {
+  opacity: 0;
+  transform: translate(-50%, 100vh) scale(0.8);
+  transition: all 1.2s ease;
+}
+
+.zipper-pull:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  filter: drop-shadow(0 20px 50px rgba(0,0,0,0.9));
+}
+
+.zipper-pull.dragging {
+  filter: drop-shadow(0 25px 60px rgba(102, 126, 234, 0.8));
+  transform: translate(-50%, var(--drag-y)) scale(1.1);
+}
+
+/* Instrucciones */
+.zipper-instructions {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ccc;
+  font-size: 1.3rem;
+  text-align: center;
+  z-index: 3;
+  animation: pulse 2s infinite;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.zipper-overlay.opened .zipper-instructions {
+  display: none;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+}
+
+/* Contenido principal oculto inicialmente */
+.main-content {
+  opacity: 0;
+  transition: opacity 0.8s ease 0.5s;
+}
+
+.zipper-overlay.opened ~ .main-content {
+  opacity: 1;
+}
+
+/* ===== ESTILOS ORIGINALES DE LA PÁGINA ===== */
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Header / navegación */
+header {
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #ccc;
+  position: relative;
+}
+
+header .logo {
+  display: inline-block;
+  font-size: 1.8rem;
+  margin: 0.5rem 0;
+}
+
+/* Botón admin en header */
+.admin-link {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: #667eea;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  z-index: 100;
+}
+
+.admin-link:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+}
+
+nav {
+  float: right;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #667eea;
+}
+
+/* Hero / sección principal */
+#hero {
+  background-color: #eaeaea;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+#hero h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+#hero p {
+  font-size: 1.2rem;
+}
+
+/* Sección "Nosotros" */
+#nosotros {
+  padding: 2rem 0;
+  background-color: #fff;
+}
+
+/* Galería de trabajos */
+#trabajos {
+  padding: 2rem 0;
+}
+
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.imagen-card {
+  width: calc(33% - 1rem);
+  transition: transform 0.3s ease;
+}
+
+.imagen-card:hover {
+  transform: scale(1.05);
+}
+
+.imagen-card img {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* ===== SECCIÓN CONTACTO ===== */
+#contacto {
+  padding: 0;
+  background-color: #000;
+}
+
+.contacto-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.contacto-imagenes {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.contacto-imagenes img {
+  width: 100%;
+  height: 50%;
+  object-fit: cover;
+}
+
+.contacto-formulario {
+  background-color: #000;
+  color: #fff;
+  padding: 3rem;
+  overflow-y: auto;
+}
+
+.contacto-intro {
+  color: #fff;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Estilos del formulario */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #333;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.form-group input::placeholder {
+  color: #999;
+  font-size: 0.85rem;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-note {
+  color: #aaa;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.radio-group {
+  display: flex;
+  gap: 2rem;
+  margin-top: 0.5rem;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: #fff;
+}
+
+.radio-group input[type="radio"] {
+  cursor: pointer;
+}
+
+.btn-enviar {
+  width: auto;
+  padding: 0.8rem 2.5rem;
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.btn-enviar:hover {
+  background-color: #fff;
+  color: #000;
+}
+
+/* ===== SECCIÓN MAPA ===== */
+#mapa {
+  background-color: #000;
+  padding: 2rem 0 1.5rem 0;
+  width: 100%;
+}
+
+.mapa-section {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.mapa-section h2 {
+  color: #fff;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.mapa-section iframe {
+  width: 100%;
+  border-radius: 0;
+  margin-bottom: 0.5rem;
+  display: block;
+  border: none;
+}
+
+.direccion-texto {
+  color: #aaa;
+  font-size: 1rem;
+  text-align: center;
+  padding: 0.5rem 20px;
+  margin: 0;
+}
+
+/* Footer */
+footer {
+  background-color: #f5f5f5;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* ===== MODAL ADMIN ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  animation: fadeIn 0.3s;
+}
+
+.modal.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  animation: slideUp 0.3s;
+  position: relative;
+}
+
+/* Modal Fullscreen para panel completo */
+.modal-fullscreen {
+  display: none;
+  padding: 2rem;
+}
+
+.modal-fullscreen.active {
+  display: block;
+}
+
+.modal-content-full {
+  background-color: #f5f5f5;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  animation: slideUp 0.4s;
+}
+
+.full-modal-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 15px 15px 0 0;
+}
+
+.full-modal-header h2 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.close-modal-full {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-modal-full:hover {
+  background: rgba(255,255,255,0.3);
+  transform: rotate(90deg);
+}
+
+.admin-full-content {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  overflow-y: auto;
+  max-height: calc(90vh - 100px);
+}
+
+.section-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.section-card h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: #333;
+  font-size: 1.4rem;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 0.5rem;
+}
+
+/* Columna izquierda: Formulario */
+.admin-left-column {
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+
+/* Columna derecha: Tabla */
+.admin-right-column {
+  min-height: 400px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.panel-header h3 {
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+.btn-export-small {
+  background: #667eea;
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.btn-export-small:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+}
+
+.form-group-admin {
+  margin-bottom: 1rem;
+}
+
+.form-group-admin label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: #555;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form-group-admin input,
+.form-group-admin textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  transition: border 0.3s;
+}
+
+.form-group-admin input:focus,
+.form-group-admin textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.btn-save-order {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1rem;
+}
+
+.btn-save-order:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+}
+
+.btn-cancel-edit {
+  width: 100%;
+  padding: 0.7rem;
+  background: #95a5a6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: all 0.3s;
+}
+
+.btn-cancel-edit:hover {
+  background: #7f8c8d;
+}
+
+/* Tabla compacta */
+.orders-table-container {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.orders-table-compact {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.orders-table-compact thead {
+  background: #667eea;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.orders-table-compact th {
+  padding: 0.8rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.orders-table-compact td {
+  padding: 0.8rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.orders-table-compact tbody tr:hover {
+  background: #f9f9f9;
+}
+
+.orders-table-compact tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.btn-edit, .btn-delete {
+  padding: 0.35rem 0.7rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.3s;
+  margin-right: 0.3rem;
+}
+
+.btn-edit {
+  background: #3498db;
+  color: white;
+}
+
+.btn-edit:hover {
+  background: #2980b9;
+  transform: scale(1.05);
+}
+
+.btn-delete {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #c0392b;
+  transform: scale(1.05);
+}
+
+.modal-content {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  animation: slideUp 0.3s;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-content h2 {
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.modal-content input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.modal-content button {
+  width: 100%;
+  padding: 0.75rem;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.modal-content button:hover {
+  background: #764ba2;
+}
+
+.close-modal {
+  float: right;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+}
+
+.close-modal:hover {
+  color: #333;
+}
+
+.error-message {
+  color: #e74c3c;
+  font-size: 0.9rem;
+  margin-top: -0.5rem;
+  margin-bottom: 1rem;
+  display: none;
+}
+
+/* ===== DASHBOARD ADMIN ===== */
+.admin-dashboard {
+  display: none;
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 2rem;
+}
+
+.admin-dashboard.active {
+  display: block;
+}
+
+.admin-header {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.admin-header h1 {
+  color: #333;
+}
+
+.logout-btn {
+  background: #e74c3c;
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.logout-btn:hover {
+  background: #c0392b;
+}
+
+.admin-actions {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-add {
+  background: #27ae60;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1rem;
+}
+
+.btn-add:hover {
+  background: #229954;
+  transform: translateY(-2px);
+}
+
+.btn-export {
+  background: #667eea;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 1rem;
+}
+
+.btn-export:hover {
+  background: #764ba2;
+  transform: translateY(-2px);
+}
+
+.orders-table {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+th {
+  background: #667eea;
+  color: white;
+  padding: 1rem;
+  text-align: left;
+  font-weight: bold;
+}
+
+td {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+  background: #f9f9f9;
+}
+
+.btn-edit, .btn-delete {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+}
+
+.btn-edit {
+  background: #3498db;
+  color: white;
+}
+
+.btn-edit:hover {
+  background: #2980b9;
+}
+
+.btn-delete {
+  background: #e74c3c;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #c0392b;
+}
+
+/* Modal para agregar/editar pedidos */
+.order-modal-content {
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group-admin {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group-admin label {
+  margin-bottom: 0.3rem;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.form-group-admin input, 
+.form-group-admin textarea {
+  padding: 0.6rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 0.95rem;
+}
+
+.form-group-admin.full-width {
+  grid-column: 1 / -1;
+}
+
+.btn-add-modal {
+  width: 100%;
+  padding: 0.75rem;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 1rem;
+}
+
+.btn-add-modal:hover {
+  background: #229954;
+}
+
+/* ===== RESPONSIVE ===== */
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .admin-full-content {
+    grid-template-columns: 350px 1fr;
+  }
+}
+
+@media (max-width: 968px) {
+  .admin-full-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .admin-left-column {
+    position: relative;
+  }
+
+  .modal-fullscreen {
+    padding: 1rem;
+  }
+
+  .modal-content-full {
+    max-height: 95vh;
+  }
+
+  .full-modal-header {
+    padding: 1rem 1.5rem;
+  }
+
+  .full-modal-header h2 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Efecto cremallera responsive */
+  .zipper-welcome h1 {
+    font-size: 2.5rem;
+  }
+
+  .zipper-welcome p {
+    font-size: 1.3rem;
+    padding: 0 1rem;
+  }
+
+  .zipper-pull {
+    width: 220px;
+  }
+
+  .zipper-instructions {
+    font-size: 1.1rem;
+    bottom: 60px;
+  }
+
+  /* Página principal responsive */
+  .contacto-wrapper {
+    grid-template-columns: 1fr;
+  }
+  
+  .contacto-imagenes {
+    display: none;
+  }
+  
+  .contacto-formulario {
+    padding: 2rem 1rem;
+  }
+  
+  .imagen-card {
+    width: calc(50% - 1rem);
+  }
+  
+  nav {
+    float: none;
+    margin-top: 1rem;
+  }
+  
+  nav ul {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  #hero h2 {
+    font-size: 1.5rem;
+  }
+
+  #hero p {
+    font-size: 1rem;
+  }
+
+  /* Admin responsive */
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .admin-header h1 {
+    font-size: 1.3rem;
+  }
+
+  table {
+    font-size: 0.85rem;
+  }
+
+  th, td {
+    padding: 0.6rem;
+  }
+
+  .admin-link {
+    position: static;
+    display: inline-block;
+    margin-top: 1rem;
+  }
+
+  .admin-full-content {
+    padding: 1rem;
+  }
+
+  .section-card {
+    padding: 1.5rem;
+  }
+
+  .section-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .orders-table-compact {
+    font-size: 0.8rem;
+  }
+
+  .orders-table-compact th,
+  .orders-table-compact td {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .zipper-welcome h1 {
+    font-size: 2rem;
+  }
+
+  .zipper-welcome p {
+    font-size: 1.1rem;
+  }
+
+  .zipper-pull {
+    width: 180px;
+  }
+
+  .zipper-instructions {
+    font-size: 1rem;
+    bottom: 50px;
+  }
+
+  .imagen-card {
+    width: 100%;
+  }
+
+  header .logo {
+    font-size: 1.5rem;
+  }
+
+  .orders-table {
+    overflow-x: auto;
+  }
+}

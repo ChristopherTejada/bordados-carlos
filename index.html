@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bordados Carlos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Efecto Cremallera - Pantalla de bienvenida -->
+  <div class="zipper-overlay" id="zipperOverlay">
+    <!-- Contenido de bienvenida -->
+    <div class="zipper-welcome">
+      <h1>Bordados Carlitos</h1>
+      <p>Más de 30 años de experiencia</p>
+    </div>
+
+    <!-- Tela izquierda -->
+    <div class="zipper-flap zipper-flap-left"></div>
+
+    <!-- Tela derecha -->
+    <div class="zipper-flap zipper-flap-right"></div>
+
+    <!-- Imagen de máquina de bordar como tirador -->
+    <div class="zipper-pull" id="zipperPull">
+      <img src="img/maquina-bordado-icono-fantasma.png" alt="Maquina de bordar" class="maquina-imagen">
+      <div class="flecha-abajo">↓</div>
+    </div>
+
+    <!-- Instrucciones -->
+    <div class="zipper-instructions">
+      Arrastra hacia abajo para abrir
+    </div>
+  </div>
+
+  <!-- Contenido principal de la página -->
+  <div class="main-content" id="mainContent">
+    <header>
+      <div class="container">
+        <h1 class="logo">Bordados Carlitos</h1>
+        <!-- Botón de acceso admin -->
+        <a href="#" class="admin-link" id="adminBtn">👤 Admin</a>
+        <nav>
+          <ul>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#trabajos">Trabajos</a></li>
+            <li><a href="#contacto">Contáctenos</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <section id="hero">
+      <div class="container">
+        <h2>Empresa con más de 30 años en el mercado</h2>
+        <p>Ofreciendo servicio de bordado de alta calidad a pequeñas y grandes empresas.</p>
+      </div>
+    </section>
+
+    <section id="nosotros">
+      <div class="container">
+        <h2>Nosotros</h2>
+        <p>Somos una empresa con más de 30 años de experiencia, dedicada al bordado textil al por menor y mayor. Nos destacamos por la atención al cliente y la calidad en cada trabajo.</p>
+      </div>
+    </section>
+
+    <section id="trabajos">
+      <div class="container">
+        <h2>Trabajos</h2>
+        <div class="galeria">
+          <div class="imagen-card"><img src="img/trabajo1.jpg" alt="Trabajo 1"></div>
+          <div class="imagen-card"><img src="img/trabajo2.jpg" alt="Trabajo 2"></div>
+          <div class="imagen-card"><img src="img/trabajo3.jpg" alt="Trabajo 3"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="contacto-wrapper">
+        <div class="contacto-imagenes">
+          <img src="img/maquina-bordado.jpg" alt="Máquina de bordado">
+          <img src="img/bordado-ejemplo.jpg" alt="Ejemplo de bordado">
+        </div>
+        
+        <div class="contacto-formulario">
+          <p class="contacto-intro">Por favor completá el siguiente formulario y nos pondremos en contacto con vos a la brevedad. Gracias!</p>
+          
+          <form id="formContacto">
+            <div class="form-group">
+              <label for="telefono">Teléfono/Whatsapp</label>
+              <input type="tel" id="telefono" name="telefono" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+              <label>¿Cómo pedir un presupuesto?</label>
+              <p class="form-note">Envianos tu diseño en alta definición en formato JPG, PSD, PDF, CDR, BMP a nuestro email: <strong>info@bordadoscarlitos.com.ar</strong></p>
+            </div>
+
+            <div class="form-group">
+              <label for="archivo">Medida que deberá tener la imagen bordada:</label>
+              <input type="text" id="archivo" name="archivo">
+            </div>
+
+            <div class="form-group">
+              <label for="cantidad">Cantidad</label>
+              <input type="number" id="cantidad" name="cantidad" required>
+            </div>
+
+            <div class="form-group">
+              <label for="soporte">Sobre qué soporte vas a bordar ?:</label>
+              <input type="text" id="soporte" name="soporte">
+            </div>
+
+            <div class="form-group">
+              <label for="posicion">En qué posición:</label>
+              <input type="text" id="posicion" name="posicion">
+            </div>
+
+            <div class="form-group">
+              <label for="prenda">Es prenda armada o corte?</label>
+              <input type="text" id="prenda" name="prenda">
+            </div>
+
+            <div class="form-group">
+              <label for="entrega">Tiempo de entrega</label>
+              <input type="text" id="entrega" name="entrega">
+            </div>
+
+            <div class="form-group">
+              <label>Necesitas el trabajo para una fecha límite?</label>
+              <div class="radio-group">
+                <label><input type="radio" name="fechaLimite" value="si"> Si</label>
+                <label><input type="radio" name="fechaLimite" value="no"> No</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="observaciones">Observaciones</label>
+              <p class="form-note">Escribinos todo lo que creas necesario aclarar y/o dudas.</p>
+              <p class="form-note">Si tenés el link para descargar los archivos (desde googledocs, WeTransfer, etc.) podés indicárnoslo aquí también.</p>
+              <textarea id="observaciones" name="observaciones" rows="5"></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mapa fuera del contenedor oscuro -->
+    <section id="mapa">
+      <div class="mapa-section">
+        <h2>Ubicación</h2>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.797437768844!2d-58.51644092347544!3d-34.59560575709698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb7d8e4d1f2b3%3A0x9f8e3d7a6c5b4a2!2sPje.%20Hawai%203080%2C%20C1417%20Villa%20Devoto%2C%20Cdad.%20Aut%C3%B3noma%20de%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1234567890" 
+          width="100%" 
+          height="550" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <p class="direccion-texto">Pje. Hawai 3080, C1417 Villa Devoto, Cdad. Autónoma de Buenos Aires</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <p>© 2025 Bordados Carlitos. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal Login Admin -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeLogin">&times;</span>
+      <h2>Acceso Administrador</h2>
+      <input type="email" id="adminEmail" placeholder="Correo electrónico" required>
+      <input type="password" id="adminPassword" placeholder="Contraseña" required>
+      <div class="error-message" id="errorMessage">Correo o contraseña incorrectos</div>
+      <button id="loginBtn">Ingresar</button>
+    </div>
+  </div>
+
+  <!-- Modal Panel Completo Admin (formulario + tabla) -->
+  <div class="modal modal-fullscreen" id="adminFullModal">
+    <div class="modal-content-full">
+      <div class="full-modal-header">
+        <h2>Panel de Administración</h2>
+        <button class="close-modal-full" id="closeAdminFull">✕</button>
+      </div>
+
+      <div class="admin-full-content">
+        <!-- Columna izquierda: Formulario Nuevo Pedido -->
+        <div class="admin-left-column">
+          <div class="section-card">
+            <h3>Nuevo Pedido</h3>
+            <form id="orderForm">
+              <div class="form-group-admin">
+                <label>Logo/Diseño</label>
+                <input type="text" id="logo" required>
+              </div>
+              
+              <div class="form-group-admin">
+                <label>Puntadas</label>
+                <input type="number" id="puntadas" required>
+              </div>
+              
+              <div class="form-group-admin">
+                <label>Cliente</label>
+                <input type="text" id="cliente" required>
+              </div>
+              
+              <div class="form-group-admin">
+                <label>Cantidad de Prendas</label>
+                <input type="number" id="cantidadPrendas" required>
+              </div>
+              
+              <div class="form-group-admin">
+                <label>Fecha de Entrada</label>
+                <input type="date" id="fechaEntrada" required>
+              </div>
+              
+              <div class="form-group-admin">
+                <label>Fecha de Salida</label>
+                <input type="date" id="fechaSalida" required>
+              </div>
+              
+              <div class="form-group-admin">
+                <label>Notas adicionales</label>
+                <textarea id="notas" rows="3"></textarea>
+              </div>
+
+              <button type="submit" class="btn-save-order">
+                <span id="saveOrderText">💾 Guardar Pedido</span>
+              </button>
+              <button type="button" class="btn-cancel-edit" id="cancelEdit" style="display: none;">
+                Cancelar Edición
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Panel de Administración -->
+        <div class="admin-right-column">
+          <div class="section-card">
+            <div class="panel-header">
+              <h3>Pedidos Registrados</h3>
+              <button class="btn-export-small" id="exportBtn">📊 Exportar Excel</button>
+            </div>
+            
+            <div class="orders-table-container">
+              <table class="orders-table-compact">
+                <thead>
+                  <tr>
+                    <th>Logo</th>
+                    <th>Puntadas</th>
+                    <th>Cliente</th>
+                    <th>F. Entrada</th>
+                    <th>F. Salida</th>
+                    <th>Cant.</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                  <tr>
+                    <td colspan="7" style="text-align: center; padding: 2rem; color: #999;">
+                      No hay pedidos registrados
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Agregar/Editar Pedido -->
+  <div class="modal" id="orderModal" style="display: none;">
+  </div>
+
+  <!-- Dashboard Admin -->
+  <div class="admin-dashboard" id="adminDashboard" style="display: none;">
+  </div>
+
+  <!-- Librería para Excel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
